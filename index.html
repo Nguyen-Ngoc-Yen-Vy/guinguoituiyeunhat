@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Cậu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg,#ffd6e0,#ffe9f0,#fff0f5,#ffd9ec,#ffc2d1);
+    background-size:400% 400%;
+    animation: gradient 20s ease infinite;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    opacity:0;
+    transform:translateY(60px);
+    transition:1.5s ease;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Glow nhẹ khi section hiện */
+section.show{
+    box-shadow:0 0 80px rgba(255,105,180,0.15);
+}
+
+h1,h2{
+    margin-bottom:25px;
+    color:#ff2e63;
+    text-shadow:0 0 20px rgba(255,46,99,0.25);
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+}
+
+section.show h1,
+section.show h2{
+    opacity:1;
+    transform:translateY(0);
+}
+
+p{
+    font-size:22px;
+    line-height:1.8;
+    max-width:750px;
+    white-space:pre-line;
+    opacity:0;
+    transform:translateY(25px);
+    transition:1.2s ease;
+}
+
+section.show p{
+    opacity:1;
+    transform:translateY(0);
+    transition-delay:0.3s;
+}
+
+.gallery{
+    margin-top:40px;
+}
+
+.gallery img{
+    width:100%;
+    max-width:500px;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    transition:1.2s ease;
+    opacity:0;
+    transform:scale(0.9);
+}
+
+section.show .gallery img{
+    opacity:1;
+    transform:scale(1);
+    transition-delay:0.6s;
+}
+
+button{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 30px rgba(255,77,109,0.5);
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff2e55;
+}
+
+/* Mũi tên */
+.scroll-down{
+    margin-top:20px;
+    font-size:38px;
+    color:#ff4d6d;
+    cursor:pointer;
+    animation:bounce 1.5s infinite;
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.5s ease;
+}
+
+.scroll-down.show-arrow{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+}
+
+/* Trái tim */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) scale(1);}
+    100%{transform:translateY(-110vh) scale(1.5);}
+}
+
+/* Hoa rơi */
+.flower{
+    position:fixed;
+    top:-10px;
+    font-size:18px;
+    animation:fall linear infinite;
+    opacity:0.6;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+@media(max-width:480px){
+    p{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="Until You.mp3" type="audio/mpeg">
+</audio>
+
+<!-- GIỮ NGUYÊN TOÀN BỘ NỘI DUNG CỦA CẬU BÊN DƯỚI -->
+
+
+<!-- Trang 1 -->
+<section>
+    <h2>Màu của những ngày có cậu</h2>
+    <p>
+        Có những người bước vào đời mình và để lại nhiều hơn cả một kỷ niệm.
+    </p>
+    <button onclick="playMusic()">Bấm vào đây trước nhe 💖</button>
+    <div id="scrollDown" class="scroll-down" onclick="scrollToNext()">↓</div>
+</section>
+
+<!-- Trang 2 -->
+<section class="story">
+    <h1>Hôm thi bán kết</h1>
+    <p>
+        Hôm thi bán kết, điều tui nhớ nhất không phải là cuộc thi.
+        Mà là khoảnh khắc được ngồi kế người mình thích,
+        cùng hồi hộp, cùng chờ đợi,
+        và lặng lẽ vui vì có cậu bên cạnh tui.
+    </p>
+
+    <div class="gallery">
+        <img src="hinh/anh1.jpg">
+    </div>
+    <div class="scroll-down show-arrow" onclick="scrollToNext(1)">↓</div>
+
+</section>
+
+<!-- Trang 3 -->
+<section>
+    <h1>Từ lúc gặp cậu</h1>
+    <p>
+        tui không biết từ lúc nào
+mà ánh mắt tui bắt đầu tìm cậu giữa đám đông.
+Không phải vì cậu quá nổi bật, mà vì trong lòng tui,
+cậu trở nên đặc biệt.
+    </p>
+    <div class="gallery">
+        <img src="hinh/anh2.png">
+    </div>
+    <div class="scroll-down show-arrow" onclick="scrollToNext(1)">↓</div>
+</section>
+
+<!-- Trang 4 -->
+<section>
+    <h1>Những ngày đồng hành</h1>
+    <p>
+        Những cuộc trò chuyện tưởng như bình thường, lại là điều tui mong chờ nhất mỗi ngày. Mỗi lần cậu buồn, tui chỉ muốn ở đó. Không cần làm gì lớn lao, chỉ cần được quan tâm cậu một cách âm thầm.
+    </p>
+     <div class="gallery">
+        <img src="hinh/anh3.png">
+    </div>
+    <div class="scroll-down show-arrow" onclick="scrollToNext(1)">↓</div>
+</section>
+
+<!-- Trang 5 -->
+<section>
+    <h1>Cảm xúc thật của tui</h1>
+    <p>
+        Khi yêu cậu, tui yêu rất thật. Tui không nhìn ngó ai khác. Không muốn ai khác bước vào khoảng riêng tư đó. Những điều dịu dàng nhất, những điều riêng tư nhất... tui chỉ muốn dành cho một mình cậu. 💗
+    </p>
+     <div class="gallery">
+        <img src="hinh/anh4.png">
+        <img src="hinh/anh5.jpg">
+        <img src="hinh/anh6.png">
+        <img src="hinh/anh7.jpg">
+        <img src="hinh/anh8.jpg">
+    </div>
+    <div class="scroll-down show-arrow" onclick="scrollToNext(1)">↓</div>
+</section>
+
+<!-- Trang 6 -->
+<section>
+    <h1>Mà cậu ơi!!</h1>
+    <p>
+Nếu từng có điều gì khiến cậu phân vân, thì đó là vì tui còn đang học cách yêu cho trọn vẹn hơn. Nhưng tình cảm tui dành cho cậu chưa bao giờ là thử nghiệm. Tui yêu cậu bằng sự chân thành, thương cậu bằng tất cả sự dịu dàng mình có, và ở bên cậu bằng một sự nghiêm túc thật sự. Với tui, cậu chưa từng là một lựa chọn tạm thời, mà là người tui muốn giữ lâu dài. Không biết cậu có thấy là tui cười nhiều hơn khi gặp cậu, người mình vừa gặp đã cười.
+    </p>
+     <!-- <div class="gallery">
+        <img src="hinh/anh4.png">
+        <img src="hinh/anh5.jpg">
+        <img src="hinh/anh6.png">
+        <img src="hinh/anh7.jpg">
+        <img src="hinh/anh8.jpg">
+    </div> -->
+    <div class="scroll-down show-arrow" onclick="scrollToNext(1)">↓</div>
+</section>
+
+<!-- Trang 3 -->
+<section>
+<h1>Gửi Thu Thảo</h1>
+<p>
+    Năm cũ khẽ khép lại, năm mới nhẹ nhàng mở ra.  
+    Tui chúc cậu một năm bình an trong lòng,  
+    luôn dịu dàng với chính mình,  
+    và hạnh phúc theo đúng cách cậu mong muốn.  
+
+    Chúc công việc thuận lợi,  
+    học tập ngày càng đi lên,  
+    và tương lai phía trước sẽ sáng rõ, vững vàng,  
+    từng bước đều là những điều tốt đẹp đang chờ cậu.
+    </p>
+</section>
+
+<script>
+
+const sections = document.querySelectorAll("section");
+
+/* Fade in khi scroll */
+window.addEventListener("scroll", () => {
+sections.forEach(sec => {
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+sec.classList.add("show");
+}
+});
+});
+
+/* Hiện section đầu */
+window.addEventListener("load", () => {
+sections[0].classList.add("show");
+});
+
+/* Nhạc fade in */
+function playMusic(){
+let music = document.getElementById("music");
+music.volume = 0;
+music.play();
+
+let fade = setInterval(()=>{
+if(music.volume < 1){
+music.volume += 0.05;
+}else{
+clearInterval(fade);
+}
+},200);
+
+document.getElementById("scrollDown").classList.add("show-arrow");
+}
+
+/* Trái tim bay */
+function createHeart(){
+const heart = document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*30)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,800);
+
+/* Hoa rơi */
+// function createFlower(){
+// const flower = document.createElement("div");
+// flower.className="flower";
+// flower.innerHTML="🌸";
+// flower.style.left=Math.random()*100+"vw";
+// flower.style.animationDuration=(5+Math.random()*5)+"s";
+// document.body.appendChild(flower);
+// setTimeout(()=>flower.remove(),10000);
+// }
+// setInterval(createFlower,1000);
+
+</script>
+
+
+</body>
+</html>
